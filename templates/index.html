@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AROMA Coffee & Nescafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2b1e16;
+            --accent: #c68b59;
+            --bg: #f9f6f0;
+            --card-bg: #ffffff;
+            --text: #1a1a1a;
+        }
+
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; transition: all 0.2s ease; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding-bottom: 110px; }
+
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px 20px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        header h1 { margin: 0; font-size: 2rem; color: var(--accent); letter-spacing: 1px; }
+        header p { margin-top: 6px; color: #dcd6cd; font-size: 0.9rem; }
+
+        .container { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+
+        .item-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #efeae4;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info h3 { margin: 0 0 4px 0; font-size: 1.05rem; }
+        .item-price { color: var(--accent); font-weight: 800; font-size: 0.95rem; }
+
+        .counter { display: flex; align-items: center; gap: 10px; }
+        .btn-qty {
+            background: #f3ece4;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        .qty-val { font-weight: bold; font-size: 1rem; min-width: 18px; text-align: center; }
+
+        /* قسم الإضافات الخفية تحت كل مشروب */
+        .addons-section {
+            display: none;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #e0d8ce;
+            background: #faf7f2;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .addons-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .addon-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+        }
+
+        .addon-option label { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+        .cart-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .total-price { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+
+        .btn-send {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>☕ AROMA</h1>
+        <p>اطلبي مشروبكِ المفضل مع الإضافات التي تحبينها</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- كلاسيك نسكافيه مع إضافاته -->
+        <div class="item-card">
+            <div class="item-header">
+                <div class="item-info">
+                    <h3>☕ نسكافيه كلاسيك (بلاك)</h3>
+                    <div class="item-price">1,500 SDG</div>
+                </div>
+                <div class="counter">
+                    <button class="btn-qty" onclick="updateItem('classic', -1)">-</button>
+                    <span class="qty-val" id="qty-classic">0</span>
+                    <button class="btn-qty" onclick="updateItem('classic', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="addons-section" id="addons-classic">
+                <div class="addons-title">✨ تخصص المشروب / الإضافات:</div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-milk-classic" data-price="300"> حليب إضافي</label>
+                    <span>+300 SDG</span>
+                </div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-caramel-classic" data-price="400"> نكهة كراميل</label>
+                    <span>+400 SDG</span>
+                </div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-shot-classic" data-price="500"> شوت نسكافيه إضافي</label>
+                    <span>+500 SDG</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- نسكافيه بالحليب مع إضافاته -->
+        <div class="item-card">
+            <div class="item-header">
+                <div class="item-info">
+                    <h3>🥛 نسكافيه بالحليب</h3>
+                    <div class="item-price">2,000 SDG</div>
+                </div>
+                <div class="counter">
+                    <button class="btn-qty" onclick="updateItem('milk_nescafe', -1)">-</button>
+                    <span class="qty-val" id="qty-milk_nescafe">0</span>
+                    <button class="btn-qty" onclick="updateItem('milk_nescafe', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="addons-section" id="addons-milk_nescafe">
+                <div class="addons-title">✨ تخصص المشروب / الإضافات:</div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-vanilla-milk" data-price="400"> نكهة فانيلا</label>
+                    <span>+400 SDG</span>
+                </div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-cream-milk" data-price="500"> كريمة خفق</label>
+                    <span>+500 SDG</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- سبانيش لاتيه -->
+        <div class="item-card">
+            <div class="item-header">
+                <div class="item-info">
+                    <h3>🧊 سبانيش لاتيه (بارد / حار)</h3>
+                    <div class="item-price">3,000 SDG</div>
+                </div>
+                <div class="counter">
+                    <button class="btn-qty" onclick="updateItem('spanish', -1)">-</button>
+                    <span class="qty-val" id="qty-spanish">0</span>
+                    <button class="btn-qty" onclick="updateItem('spanish', 1)">+</button>
+                </div>
+            </div>
+            
+            <div class="addons-section" id="addons-spanish">
+                <div class="addons-title">✨ تخصص المشروب / الإضافات:</div>
+                <div class="addon-option">
+                    <label><input type="checkbox" onchange="calculateTotal()" id="add-espresso-spanish" data-price="500"> شوت إضافي</label>
+                    <span>+500 SDG</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="cart-bar">
+        <div>
+            <span style="font-size: 0.8rem; color: #b8ac9e;">المجموع الكلي:</span>
+            <div class="total-price" id="total-val">0 SDG</div>
+        </div>
+        <button class="btn-send" onclick="sendOrder()">💬 إرسال الطلب</button>
+    </div>
+
+    <script>
+        const PHONE_NUMBER = "249000000000"; // اكتبي رقم الواتساب هنا مع رمز الدولة
+
+        let items = {
+            'classic': { name: 'نسكافيه كلاسيك', price: 1500, qty: 0 },
+            'milk_nescafe': { name: 'نسكافيه بالحليب', price: 2000, qty: 0 },
+            'spanish': { name: 'سبانيش لاتيه', price: 3000, qty: 0 }
+        };
+
+        function updateItem(id, change) {
+            items[id].qty += change;
+            if (items[id].qty < 0) items[id].qty = 0;
+
+            document.getElementById(`qty-${id}`).innerText = items[id].qty;
+
+            // إظهار أو إخفاء الإضافات بناءً على الكمية
+            const addonsDiv = document.getElementById(`addons-${id}`);
+            if (items[id].qty > 0) {
+                addonsDiv.style.display = 'block';
+            } else {
+                addonsDiv.style.display = 'none';
+            }
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let grandTotal = 0;
+
+            // حساب المشروبات الأساسية
+            for (let id in items) {
+                if (items[id].qty > 0) {
+                    let itemTotal = items[id].price * items[id].qty;
+
+                    // حساب الإضافات المفعلة لهذا المشروب
+                    const checkboxes = document.querySelectorAll(`#addons-${id} input[type="checkbox"]:checked`);
+                    checkboxes.forEach(cb => {
+                        itemTotal += parseInt(cb.getAttribute('data-price')) * items[id].qty;
+                    });
+
+                    grandTotal += itemTotal;
+                }
+            }
+
+            document.getElementById('total-val').innerText = `${grandTotal.toLocaleString()} SDG`;
+            return grandTotal;
+        }
+
+        function sendOrder() {
+            let total = calculateTotal();
+            if (total === 0) {
+                alert("الرجاء اختيار مشروب واحد على الأقل!");
+                return;
+            }
+
+            let msg = "☕ *طلب جديد من متجر AROMA* ☕\n\n";
+
+            for (let id in items) {
+                if (items[id].qty > 0) {
+                    msg += `• *${items[id].name}* (العدد: ${items[id].qty})\n`;
+                    
+                    // تجميع الإضافات المختارة
+                    const checkboxes = document.querySelectorAll(`#addons-${id} input[type="checkbox"]:checked`);
+                    checkboxes.forEach(cb => {
+                        msg += `   └ إضافة: ${cb.parentElement.innerText.trim()}\n`;
+                    });
+                }
+            }
+
+            msg += `\n💰 *المجموع الإجمالي:* ${total.toLocaleString()} SDG`;
+
+            window.location.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+    </script>
+</body>
+</html>
